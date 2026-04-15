@@ -1,0 +1,23 @@
+.docx_extract/
+docx-content.txt
+
+# Backend
+backend/target/
+backend/.mvn/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+

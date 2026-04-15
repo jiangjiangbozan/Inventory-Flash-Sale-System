@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: inventory-flash-sale-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/inventory_flash_sale?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: yunzhi
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3s
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123456
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 1s
+          multiplier: 2
+          max-retries: 3
+  jpa:
+    hibernate:
+      ddl-auto: create
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        globally_quoted_identifiers: true
+        jdbc:
+          time_zone: Asia/Shanghai
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.SQL: info
+
+app:
+  features:
+    rabbitmq-enabled: true
+  security:
+    jwt:
+      issuer: inventory-flash-sale
+      secret: change-me-stage-2-secret-key-should-be-32-bytes
+      expiration: PT2H
+  rabbitmq:
+    exchange:
+      order: order.exchange
+    queue:
+      order-create: order.create.queue
+      order-notify: order.notify.queue
+      order-dead: order.dead.queue
+    routing-key:
+      order-create: order.create
+      order-notify: order.notify
+      order-dead: order.dead
